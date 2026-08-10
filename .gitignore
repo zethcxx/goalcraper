@@ -6,6 +6,9 @@ xmake.out
 # buildir
 build/
 
+# downloaded books
+pdfs/
+
 # utilities
 utils
 

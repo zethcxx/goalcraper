@@ -27,8 +27,8 @@ add_rules("vscode.compile_commands")
 
 
 --: Deps ------------------------------------------------
-add_requires("lbyte.stx  v0.2.0 ", {configs = { use_modules = true }})
-add_requires("libcurl     8.11.0")
+add_requires("lbyte.stx  v0.2.1 ", {configs = { use_modules = true }})
+add_requires("cpr        1.14.2 ")
 add_requires("libxml2    v2.14.3")
 
 
@@ -39,8 +39,14 @@ target( "goalcraper" )
     set_kind     ("binary")
     set_basename ("exec"  )
 
-    add_files( "app/main.cpp" )
-    add_packages("lbyte.stx", "libcurl", "libxml2")
+    add_files( "src/main.cpp"          )
+    add_files( "src/modules/**/*.cppm" )
+
+    add_packages(
+        "lbyte.stx",
+        "cpr",
+        "libxml2"
+    )
 
     on_config( "actions.configure"   )
     on_run   ( "actions.run_process" )
